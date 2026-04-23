@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ТРИЗ Инновационный Консалтинг — Стратегия</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0f;
+    --dark: #12121a;
+    --card: #1a1a26;
+    --card2: #1f1f2e;
+    --accent1: #ff4d00;
+    --accent2: #ffb800;
+    --accent3: #00e5ff;
+    --accent4: #7c3aed;
+    --text: #f0f0f8;
+    --muted: #7070a0;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+
+  /* HEADER */
+  .hero {
+    position: relative;
+    padding: 80px 60px 60px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(255,77,0,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: 'ТРИЗ';
+    position: absolute;
+    right: 40px; top: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 220px;
+    color: rgba(255,255,255,0.02);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--accent1);
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    max-width: 800px;
+  }
+
+  .hero h1 span { color: var(--accent1); }
+
+  .hero-sub {
+    margin-top: 24px;
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 560px;
+    font-weight: 400;
+    border-left: 3px solid var(--accent1);
+    padding-left: 16px;
+    line-height: 1.7;
+  }
+
+  /* LAYOUT */
+  .main { padding: 0 60px 80px; }
+
+  .section-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin: 60px 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* POSITIONING BLOCK */
+  .positioning-block {
+    background: linear-gradient(135deg, #1a1a26 0%, #1f1f2e 100%);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent1);
+    border-radius: 4px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .positioning-block::before {
+    content: '"';
+    position: absolute;
+    right: 30px; top: -10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 180px;
+    color: rgba(255,77,0,0.06);
+    line-height: 1;
+  }
+
+  .positioning-block .label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.25em;
+    color: var(--accent1);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .positioning-block .not {
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: line-through;
+    margin-bottom: 8px;
+  }
+
+  .positioning-block .yes {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    max-width: 700px;
+  }
+
+  .positioning-block .yes em {
+    color: var(--accent2);
+    font-style: normal;
+  }
+
+  /* PRODUCTS GRID */
+  .products-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 3px;
+    margin-bottom: 3px;
+  }
+
+  .product-card {
+    background: var(--card);
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+
+  .product-card:hover { transform: translateY(-4px); }
+
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .product-card.p1::before { background: var(--accent1); }
+  .product-card.p2::before { background: var(--accent2); }
+  .product-card.p3::before { background: var(--accent4); }
+
+  .product-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    line-height: 1;
+    margin-bottom: 16px;
+    opacity: 0.15;
+    position: absolute;
+    top: 20px; right: 24px;
+  }
+
+  .p1 .product-num { color: var(--accent1); }
+  .p2 .product-num { color: var(--accent2); }
+  .p3 .product-num { color: var(--accent4); }
+
+  .product-badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+
+  .p1 .product-badge { background: rgba(255,77,0,0.2); color: var(--accent1); }
+  .p2 .product-badge { background: rgba(255,184,0,0.2); color: var(--accent2); }
+  .p3 .product-badge { background: rgba(124,58,237,0.2); color: #a78bfa; }
+
+  .product-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.03em;
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+
+  .product-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .product-price {
+    font-weight: 800;
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+
+  .p1 .product-price { color: var(--accent1); }
+  .p2 .product-price { color: var(--accent2); }
+  .p3 .product-price { color: #a78bfa; }
+
+  .product-price-sub {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .product-details {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .product-detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: #9090b8;
+  }
+
+  .detail-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .p1 .detail-dot { background: var(--accent1); }
+  .p2 .detail-dot { background: var(--accent2); }
+  .p3 .detail-dot { background: #a78bfa; }
+
+  /* ARROW CONNECTOR */
+  .arrow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin: 0;
+    height: 48px;
+  }
+
+  .arrow-segment {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .arrow-line {
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent4));
+    flex: 1;
+    position: relative;
+  }
+
+  .arrow-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    padding: 0 8px;
+    font-weight: 600;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 3px;
+    position: relative;
+  }
+
+  .timeline-item {
+    background: var(--card);
+    padding: 24px 20px;
+    position: relative;
+  }
+
+  .timeline-month {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    line-height: 1;
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+
+  .timeline-item.active .timeline-month { color: var(--accent1); }
+  .timeline-item.medium .timeline-month { color: var(--accent2); }
+  .timeline-item.late .timeline-month { color: var(--accent4); }
+
+  .timeline-goal {
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .timeline-item.active .timeline-goal { color: var(--text); }
+  .timeline-item.medium .timeline-goal { color: var(--text); }
+  .timeline-item.late .timeline-goal { color: var(--text); }
+
+  .timeline-desc {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .timeline-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .active .timeline-bar { background: var(--accent1); }
+  .medium .timeline-bar { background: var(--accent2); }
+  .late .timeline-bar { background: var(--accent4); }
+
+  /* SEGMENTS */
+  .segments-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+  }
+
+  .segment-card {
+    background: var(--card);
+    padding: 28px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .segment-priority {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .priority-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+
+  .seg1 .priority-dot { background: var(--accent1); }
+  .seg2 .priority-dot { background: var(--accent2); }
+  .seg3 .priority-dot { background: var(--muted); }
+
+  .seg1 .segment-priority { color: var(--accent1); }
+  .seg2 .segment-priority { color: var(--accent2); }
+  .seg3 .segment-priority { color: var(--muted); }
+
+  .segment-name {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .segment-why {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .segment-metrics {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .metric {
+    text-align: center;
+  }
+
+  .metric-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .seg1 .metric-val { color: var(--accent1); }
+  .seg2 .metric-val { color: var(--accent2); }
+  .seg3 .metric-val { color: var(--muted); }
+
+  .metric-label {
+    font-size: 9px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+  }
+
+  /* RISK BLOCK */
+  .risk-block {
+    background: linear-gradient(135deg, #1a0f0a 0%, #1a1207 100%);
+    border: 1px solid rgba(255,77,0,0.2);
+    border-radius: 4px;
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .risk-left h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--accent1);
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  .risk-left p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .risk-compare {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .risk-row {
+    display: grid;
+    grid-template-columns: 1fr 24px 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .risk-bad {
+    background: rgba(255,77,0,0.1);
+    border: 1px solid rgba(255,77,0,0.2);
+    padding: 10px 14px;
+    border-radius: 3px;
+    font-size: 12px;
+    color: #ff7040;
+    text-decoration: line-through;
+  }
+
+  .risk-good {
+    background: rgba(0,229,255,0.07);
+    border: 1px solid rgba(0,229,255,0.15);
+    padding: 10px 14px;
+    border-radius: 3px;
+    font-size: 12px;
+    color: var(--accent3);
+  }
+
+  .risk-arrow {
+    text-align: center;
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  /* REVENUE CHART */
+  .revenue-block {
+    background: var(--card);
+    padding: 36px;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    align-items: end;
+  }
+
+  .revenue-left h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--text);
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  .revenue-target {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--accent2);
+    line-height: 1;
+  }
+
+  .revenue-target-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 120px;
+  }
+
+  .bar-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+    justify-content: flex-end;
+  }
+
+  .bar {
+    width: 100%;
+    border-radius: 2px 2px 0 0;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .bar-label {
+    font-size: 9px;
+    color: var(--muted);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .bar-val {
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  /* KEY ASSET */
+  .assets-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+  }
+
+  .asset-card {
+    background: var(--card);
+    padding: 24px;
+    border-top: 2px solid var(--border);
+    transition: border-color 0.3s;
+  }
+
+  .asset-card:hover { border-color: var(--accent1); }
+
+  .asset-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .asset-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .asset-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* FLOW DIAGRAM */
+  .flow-diagram {
+    background: var(--card);
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  .flow-node {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 24px;
+    min-width: 160px;
+    text-align: center;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .flow-node.highlight {
+    border-color: var(--accent1);
+    box-shadow: 0 0 20px rgba(255,77,0,0.1);
+  }
+
+  .flow-node-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+
+  .flow-node-title {
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+
+  .flow-node-sub {
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 8px;
+    flex-shrink: 0;
+  }
+
+  .flow-arrow-line {
+    width: 48px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255,77,0,0.4), var(--accent2));
+    position: relative;
+  }
+
+  .flow-arrow-line::after {
+    content: '';
+    position: absolute;
+    right: -5px; top: -4px;
+    border: 5px solid transparent;
+    border-left-color: var(--accent2);
+  }
+
+  .flow-arrow-text {
+    font-size: 9px;
+    color: var(--muted);
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+
+  /* FOOTER */
+  .footer-note {
+    padding: 30px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-note .brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  .footer-note .brand span { color: var(--accent1); }
+
+  .footer-note .note {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero, .section-label, .product-card, .segment-card, .timeline-item {
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .product-card:nth-child(2) { animation-delay: 0.1s; }
+  .product-card:nth-child(3) { animation-delay: 0.2s; }
+
+  /* CONNECTOR VISUAL */
+  .connector-visual {
+    background: var(--card);
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .cv-box {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    padding: 14px 20px;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    min-width: 130px;
+  }
+
+  .cv-arrow {
+    font-size: 20px;
+    color: var(--accent1);
+    font-weight: 300;
+  }
+
+  .cv-result {
+    background: rgba(255,184,0,0.1);
+    border: 1px solid rgba(255,184,0,0.3);
+    padding: 14px 24px;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent2);
+    text-align: center;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="tag">Бизнес-стратегия 2025</div>
+  <h1>ИННОВАЦИОННЫЙ<br><span>КОНСАЛТИНГ</span><br>НА БАЗЕ ТРИЗ</h1>
+  <p class="hero-sub">
+    Решаем инновационные задачи, зашедшие в тупик — и одновременно строим внутри компании способность делать это самостоятельно. Команда топ-специалистов ТРИЗ с опытом в IT.
+  </p>
+</div>
+
+<div class="main">
+
+  <!-- POSITIONING -->
+  <div class="section-label">Позиционирование</div>
+  <div class="positioning-block">
+    <div class="label">Не продаём методологию — продаём результат</div>
+    <div class="not">❌ "Мы проводим обучение по ТРИЗ"</div>
+    <div style="height:12px"></div>
+    <div class="yes">✓ "За 5 дней вы получите <em>3–5 проработанных решений</em> вашей задачи и команду, которая <em>умеет это повторять</em>"</div>
+  </div>
+
+  <!-- SALES FLOW -->
+  <div class="section-label">Механика продаж</div>
+  <div class="flow-diagram">
+    <div class="flow-node highlight">
+      <div class="flow-node-icon">🤝</div>
+      <div class="flow-node-title">Личный контакт</div>
+      <div class="flow-node-sub">CTO / R&D директор<br>через сеть команды</div>
+    </div>
+    <div class="flow-arrow">
+      <div class="flow-arrow-line"></div>
+      <div class="flow-arrow-text">2–4 НЕДЕЛИ</div>
+    </div>
+    <div class="flow-node">
+      <div class="flow-node-icon">🔥</div>
+      <div class="flow-node-title">Продукт 1</div>
+      <div class="flow-node-sub">Интенсив<br>3–5 дней</div>
+    </div>
+    <div class="flow-arrow">
+      <div class="flow-arrow-line"></div>
+      <div class="flow-arrow-text">КОНВЕРСИЯ 40%</div>
+    </div>
+    <div class="flow-node">
+      <div class="flow-node-icon">📈</div>
+      <div class="flow-node-title">Продукт 2</div>
+      <div class="flow-node-sub">Ретейнер<br>3–6 мес.</div>
+    </div>
+    <div class="flow-arrow">
+      <div class="flow-arrow-line"></div>
+      <div class="flow-arrow-text">ЧЕРЕЗ 9–12 МЕС.</div>
+    </div>
+    <div class="flow-node">
+      <div class="flow-node-icon">🏛️</div>
+      <div class="flow-node-title">Продукт 3</div>
+      <div class="flow-node-sub">Лицензия<br>масштаб</div>
+    </div>
+    <div class="flow-arrow">
+      <div class="flow-arrow-line"></div>
+      <div class="flow-arrow-text">САРАФАН + КЕЙСЫ</div>
+    </div>
+    <div class="flow-node highlight">
+      <div class="flow-node-icon">💎</div>
+      <div class="flow-node-title">Экспертный бренд</div>
+      <div class="flow-node-sub">Входящий поток<br>лидов</div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="section-label">Продуктовая линейка</div>
+  <div class="products-grid">
+
+    <div class="product-card p1">
+      <div class="product-num">01</div>
+      <div class="product-badge">⚡ Быстрые деньги · 1–2 мес.</div>
+      <div class="product-title">Инновационный<br>Интенсив</div>
+      <div class="product-desc">Работа с командой клиента над его реальной задачей. Утром — инструмент ТРИЗ, после обеда — применяем его к задаче клиента прямо в зале.</div>
+      <div class="product-price">₽400–800к</div>
+      <div class="product-price-sub">за 1 сессию · группа 8–15 человек</div>
+      <div class="product-details">
+        <div class="product-detail-item">
+          <div class="detail-dot"></div>
+          <div>3–5 дней работы с командой</div>
+        </div>
+        <div class="product-detail-item">
+          <div class="detail-dot"></div>
+          <div>Итог: верифицированные решения + команда умеет повторять</div>
+        </div>
+        <div class="product-detail-item">
+          <div class="detail-dot"></div>
+          <div>Первые 2–3 сделки через личные контакты со скидкой за кейс</div>
+        </div>
+        <div class="product-detail-item">
+          <div class="detail-dot"></div>
+          <div>Цикл сделки: 2–4 недели без тендеров</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card p2">
+      <div class="product-num">02</div>
+      <div class="product-badge">📊 Основной доход · 3–4 мес.</div>
+      <div class="product-title">Инновационная<br>Система</div>
+      <div class="product-desc">3–6 месяцев работы с компанией. Параллельно решаете реальные задачи клиента и строите внутри команду innovation champions.</div>
+      <div class="product-price">₽300–600к/мес.</div>
+      <div class="product-price-sub">+ onboarding ₽500–800к на старте</div>
+      <div class="product-details">
+        <div class="product-detail-item">
+          <div class="detail-dot"></div>
+          <div>2–3 реальные задачи клиента (консалтинг)</div>
+        </div>
+        <div class="product-detail-item">
+          <div class="detail-dot"></div>
+          <div>Обучение внутренних innovation champions</div>
+        </div>
+        <div class="product-detail-item">
+          <div class="detail-dot"></div>
+          <div>Предсказуемый cash flow для компании</div>
+        </div>
+        <div class="product-detail-item">
+          <div class="detail-dot"></div>
+          <div>Клиент получает двойную ценность: результат сейчас + экспертиза навсегда</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card p3">
+      <div class="product-num">03</div>
+      <div class="product-badge">🚀 Масштаб · 9–12 мес.</div>
+      <div class="product-title">Лицензионная<br>Модель</div>
+      <div class="product-desc">Продаёте корпорациям право использовать вашу методологическую систему + обучаете внутренних фасилитаторов. Они ведут процессы сами.</div>
+      <div class="product-price">Не ограничено</div>
+      <div class="product-price-sub">числом ваших специалистов</div>
+      <div class="product-details">
+        <div class="product-detail-item">
+          <div class="detail-dot"></div>
+          <div>Одна корпорация = 10–30 обученных фасилитаторов</div>
+        </div>
+        <div class="product-detail-item">
+          <div class="detail-dot"></div>
+          <div>Долгосрочный контракт на методологическое кураторство</div>
+        </div>
+        <div class="product-detail-item">
+          <div class="detail-dot"></div>
+          <div>Требует: кейсы + бренд + доверие рынка</div>
+        </div>
+        <div class="product-detail-item">
+          <div class="detail-dot"></div>
+          <div>Так работают лучшие консалтинги мира</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- REVENUE TARGET -->
+  <div class="section-label">Целевая выручка к концу 6-го месяца</div>
+  <div class="revenue-block">
+    <div class="revenue-left">
+      <h3>Цель</h3>
+      <div class="revenue-target">₽3–6М</div>
+      <div class="revenue-target-sub">в месяц<br>при 2–3 ретейнерах<br>+ периодические интенсивы</div>
+    </div>
+    <div>
+      <div style="display:flex; gap:6px; align-items:flex-end; height:140px; margin-bottom:8px;">
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px;">
+          <div style="font-size:10px; color:#ff4d00; font-weight:700;">₽800к</div>
+          <div style="width:100%; height:20%; background:linear-gradient(180deg,#ff4d00,#ff6a00); border-radius:2px 2px 0 0;"></div>
+          <div style="font-size:9px; color:#7070a0;">Мес 1</div>
+        </div>
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px;">
+          <div style="font-size:10px; color:#ff6a00; font-weight:700;">₽1.2М</div>
+          <div style="width:100%; height:30%; background:linear-gradient(180deg,#ff6a00,#ffa500); border-radius:2px 2px 0 0;"></div>
+          <div style="font-size:9px; color:#7070a0;">Мес 2</div>
+        </div>
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px;">
+          <div style="font-size:10px; color:#ffa500; font-weight:700;">₽2М</div>
+          <div style="width:100%; height:45%; background:linear-gradient(180deg,#ffa500,#ffb800); border-radius:2px 2px 0 0;"></div>
+          <div style="font-size:9px; color:#7070a0;">Мес 3</div>
+        </div>
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px;">
+          <div style="font-size:10px; color:#ffb800; font-weight:700;">₽2.8М</div>
+          <div style="width:100%; height:60%; background:linear-gradient(180deg,#ffb800,#ffd000); border-radius:2px 2px 0 0;"></div>
+          <div style="font-size:9px; color:#7070a0;">Мес 4</div>
+        </div>
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px;">
+          <div style="font-size:10px; color:#ffd000; font-weight:700;">₽4М</div>
+          <div style="width:100%; height:80%; background:linear-gradient(180deg,#ffd000,#ffe100); border-radius:2px 2px 0 0;"></div>
+          <div style="font-size:9px; color:#7070a0;">Мес 5</div>
+        </div>
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px;">
+          <div style="font-size:10px; color:#ffe100; font-weight:700; font-family:'Bebas Neue',sans-serif; font-size:13px;">₽6М 🎯</div>
+          <div style="width:100%; height:100%; background:linear-gradient(180deg,#ffe100,#fff); border-radius:2px 2px 0 0; box-shadow: 0 0 20px rgba(255,225,0,0.3);"></div>
+          <div style="font-size:9px; color:#7070a0;">Мес 6</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:16px; margin-top:12px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:6px; font-size:11px; color:#7070a0;">
+          <div style="width:12px; height:3px; background:var(--accent1); border-radius:2px;"></div>
+          Интенсивы
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; font-size:11px; color:#7070a0;">
+          <div style="width:12px; height:3px; background:var(--accent2); border-radius:2px;"></div>
+          Ретейнеры (подключаются с мес. 3)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLIENT SEGMENTS -->
+  <div class="section-label">Целевые сегменты · Приоритет</div>
+  <div class="segments-grid">
+
+    <div class="segment-card seg1">
+      <div class="segment-priority">
+        <div class="priority-dot"></div>
+        ПРИОРИТЕТ #1 · Старт
+      </div>
+      <div class="segment-name">IT-компании<br>50–500 чел.</div>
+      <div class="segment-why">Ваш самый быстрый рынок. Знаете язык и боли изнутри. Бюджеты на развитие есть. Agile-коучи ушли — ниша открыта.<br><br>Боль: генерируют много идей, но хороших единицы — непонятно как выбирать и развивать.</div>
+      <div class="segment-metrics">
+        <div class="metric">
+          <div class="metric-val">2–4</div>
+          <div class="metric-label">нед. сделка</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">400–800к</div>
+          <div class="metric-label">чек</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">Высок.</div>
+          <div class="metric-label">конверсия</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="segment-card seg2">
+      <div class="segment-priority">
+        <div class="priority-dot"></div>
+        ПРИОРИТЕТ #2 · Параллельно
+      </div>
+      <div class="segment-name">Промышленность<br>с R&D-функцией</div>
+      <div class="segment-why">Задачи идеально ложатся на ТРИЗ — это его родная стихия. Чеки выше чем в IT. Первый вход через референсы специалистов команды.</div>
+      <div class="segment-metrics">
+        <div class="metric">
+          <div class="metric-val">4–8</div>
+          <div class="metric-label">нед. сделка</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">600к–1.5М</div>
+          <div class="metric-label">чек</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">Средн.</div>
+          <div class="metric-label">конверсия</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="segment-card seg3">
+      <div class="segment-priority">
+        <div class="priority-dot"></div>
+        ПРИОРИТЕТ #3 · Год 2+
+      </div>
+      <div class="segment-name">Госкорпорации<br>и ОПК</div>
+      <div class="segment-why">Высокий потенциал — там ТРИЗ понимают и уважают как советскую методологию. Но цикл 6–12 мес. и сложная бюрократия. Не для старта.</div>
+      <div class="segment-metrics">
+        <div class="metric">
+          <div class="metric-val">6–12</div>
+          <div class="metric-label">мес. сделка</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">2–10М</div>
+          <div class="metric-label">чек</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">Низк.</div>
+          <div class="metric-label">скорость</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="section-label">Роадмап · 6 месяцев</div>
+  <div class="timeline">
+    <div class="timeline-item active">
+      <div class="timeline-bar"></div>
+      <div class="timeline-month">M1–2</div>
+      <div class="timeline-goal">Первые деньги</div>
+      <div class="timeline-desc">2–3 Интенсива через личные контакты. Скидка в обмен на кейс и референс. Цель — не деньги, а доказательства.</div>
+    </div>
+    <div class="timeline-item active">
+      <div class="timeline-bar"></div>
+      <div class="timeline-month">M2–3</div>
+      <div class="timeline-goal">Первый ретейнер</div>
+      <div class="timeline-desc">Конвертируем 1–2 клиента после Интенсива в Систему. Фиксируем ежемесячный cash flow.</div>
+    </div>
+    <div class="timeline-item medium">
+      <div class="timeline-bar"></div>
+      <div class="timeline-month">M3–4</div>
+      <div class="timeline-goal">Контент-трек</div>
+      <div class="timeline-desc">Кейсы → статьи → выступления на конференциях. Строим входящий поток и снижаем стоимость привлечения.</div>
+    </div>
+    <div class="timeline-item medium">
+      <div class="timeline-bar"></div>
+      <div class="timeline-month">M4–5</div>
+      <div class="timeline-goal">2–3 ретейнера</div>
+      <div class="timeline-desc">Целевой уровень стабильного дохода. Масштабируем через привлечение специалистов уровнем ниже.</div>
+    </div>
+    <div class="timeline-item late">
+      <div class="timeline-bar"></div>
+      <div class="timeline-month">M5–6</div>
+      <div class="timeline-goal">₽3–6М/мес.</div>
+      <div class="timeline-desc">Целевая выручка достигнута. Начинаем готовить почву для лицензионной модели и корпоративного сегмента.</div>
+    </div>
+    <div class="timeline-item late">
+      <div class="timeline-bar"></div>
+      <div class="timeline-month">M9+</div>
+      <div class="timeline-goal">Масштаб</div>
+      <div class="timeline-desc">Лицензионная модель для корпораций. Не ограничено числом специалистов. Экспертный бренд работает сам.</div>
+    </div>
+  </div>
+
+  <!-- MAIN RISK -->
+  <div class="section-label">Главный риск и как его снять</div>
+  <div class="risk-block">
+    <div class="risk-left">
+      <h3>⚠️ Ловушка методологии</h3>
+      <p>Самая частая ошибка ТРИЗ-компаний — продавать методологию вместо результата. Клиент не хочет знать про АРИЗ и противоречия. Он хочет знать: что получу, за сколько, как измерить.</p>
+    </div>
+    <div class="risk-compare">
+      <div class="risk-row">
+        <div class="risk-bad">Мы проведём обучение по ТРИЗ на 2 дня</div>
+        <div class="risk-arrow">→</div>
+        <div class="risk-good">За 5 дней — 3–5 решений вашей задачи</div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-bad">АРИЗ, вепольный анализ, 40 приёмов</div>
+        <div class="risk-arrow">→</div>
+        <div class="risk-good">Ваша команда умеет это повторять сама</div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-bad">Курс по теории решения задач</div>
+        <div class="risk-arrow">→</div>
+        <div class="risk-good">Измеримый результат с первой сессии</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEY ASSETS -->
+  <div class="section-label">Ключевые активы команды</div>
+  <div class="assets-row">
+    <div class="asset-card">
+      <div class="asset-icon">🧠</div>
+      <div class="asset-title">2 топ-специалиста ТРИЗ</div>
+      <div class="asset-desc">Редкий ресурс. Таких людей в России единицы. Это и есть главный барьер для конкурентов.</div>
+    </div>
+    <div class="asset-card">
+      <div class="asset-icon">💼</div>
+      <div class="asset-title">IT-бэкграунд команды</div>
+      <div class="asset-desc">Говорите на языке клиента. Понимаете боли изнутри. Доверие возникает быстро.</div>
+    </div>
+    <div class="asset-card">
+      <div class="asset-icon">📋</div>
+      <div class="asset-title">Референсы внедрений</div>
+      <div class="asset-desc">Живые кейсы с результатом — главный инструмент продаж на первом году. Важнее лендинга.</div>
+    </div>
+    <div class="asset-card">
+      <div class="asset-icon">🔗</div>
+      <div class="asset-title">Сеть контактов</div>
+      <div class="asset-desc">Директор по развитию + специалисты = сотни прогретых контактов. Первые 3 сделки — отсюда.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer-note">
+  <div class="brand">ТРИЗ <span>·</span> ИННОВАЦИИ <span>·</span> РЕЗУЛЬТАТ</div>
+  <div class="note">Стратегия на 6 месяцев · 2025</div>
+</div>
+
+</body>
+</html>
