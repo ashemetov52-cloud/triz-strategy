@@ -719,6 +719,58 @@
   .product-card:nth-child(2) { animation-delay: 0.1s; }
   .product-card:nth-child(3) { animation-delay: 0.2s; }
 
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .hero { padding: 40px 20px 36px; }
+    .hero::after { font-size: 80px; right: 10px; top: 10px; }
+    .hero h1 { font-size: 42px; }
+    .hero-sub { font-size: 14px; }
+    .main { padding: 0 20px 60px; }
+
+    .products-grid { grid-template-columns: 1fr; gap: 8px; }
+    .segments-grid { grid-template-columns: 1fr; gap: 8px; }
+    .assets-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .timeline { grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .revenue-block { grid-template-columns: 1fr; gap: 20px; }
+
+    .risk-block { grid-template-columns: 1fr; gap: 20px; padding: 24px 20px; }
+    .risk-row { grid-template-columns: 1fr 20px 1fr; gap: 6px; }
+    .risk-bad, .risk-good { font-size: 11px; padding: 8px 10px; }
+
+    .flow-diagram { padding: 20px; gap: 0; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .flow-node { min-width: 120px; padding: 14px 12px; }
+    .flow-node-title { font-size: 11px; }
+    .flow-node-sub { font-size: 9px; }
+    .flow-arrow-line { width: 28px; }
+
+    .positioning-block { padding: 24px 20px; }
+    .positioning-block .yes { font-size: 17px; }
+
+    .section-label { margin: 36px 0 16px; font-size: 11px; }
+
+    .footer-note { padding: 20px; flex-direction: column; gap: 8px; text-align: center; }
+
+    .connector-visual { padding: 20px; gap: 8px; }
+    .cv-box { min-width: 100px; font-size: 12px; padding: 10px 12px; }
+
+    .segment-metrics { gap: 12px; }
+    .metric-val { font-size: 18px; }
+
+    .timeline-month { font-size: 28px; }
+
+    .asset-card { padding: 18px; }
+    .asset-icon { font-size: 22px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 34px; }
+    .assets-row { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: 1fr; }
+    .risk-row { grid-template-columns: 1fr; gap: 4px; }
+    .risk-arrow { display: none; }
+  }
+
   /* CONNECTOR VISUAL */
   .connector-visual {
     background: var(--card);
